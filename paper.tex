@@ -1,0 +1,470 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,xcolor,graphicx}
+\definecolor{accent}{HTML}{11555E}
+\usepackage[colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent]{hyperref}
+\hypersetup{pdftitle={Thin principal stars of entire functions},pdfauthor={Letian Cheng}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\St}{\mathcal S}
+\newcommand{\E}{\mathcal E}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sect}[1]{\par\noindent{\large\bfseries\color{accent}#1}\par\medskip}
+\newcommand{\subh}[1]{\par\medskip\noindent{\bfseries\color{accent}#1.}\enspace}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\ifdefined\decorated\pagestyle{empty}\fi
+\begin{document}
+\fontsize{11.8}{15.6}\selectfont
+\begin{center}
+{\LARGE\bfseries Thin principal stars of entire functions\par}
+\medskip
+{\large Letian Cheng\par}
+\smallskip
+{\small Scottish Book Problem 189\quad $\cdot$\quad Research draft\quad $\cdot$\quad 19 December 2026}
+\end{center}
+
+\noindent\textbf{Abstract.}
+For a normalised holomorphic map of the unit disc, the star of the
+inverse germ at zero need not contain a disc of any fixed positive radius,
+even if its centre is free. We construct a normalised
+entire function whose principal star has inradius one and becomes arbitrarily
+thin at any prescribed rate. Its exceptional directions can be any prescribed
+countable dense set. Rescaling answers Fermant's question negatively.
+A finite version gives polynomial examples and a bound in terms of degree.
+
+\subh{The problem}
+Let $f$ be holomorphic on $U=\D$ or $\C$, with $f(0)=0$ and $f'(0)=1$.
+Write $\St_U(f)$ for the set of $w$ such that the inverse germ taking $0$
+to $0$ continues regularly along $[0,w]$, including the endpoint, with
+values in $U$. Equivalently, the segment lifts from $0$ in $U$ without
+meeting a critical point. This defines a single inverse on an open
+star-shaped set, by local uniqueness and continuous variation of a regular
+lift along a compact segment.
+
+For a plane domain $G$ put $b(G)=\sup_{w\in G}\dist(w,\C\setminus G)$.
+Fermant \cite[Problem 189]{U} asked whether $b(\St_{\D}(f))$ has a
+positive absolute lower bound. The centre is arbitrary. A circle in a
+star-shaped domain also bounds a disc in it, as is seen by following
+rays from the star centre. Ahlfors discusses the question in
+\cite[pp.~276--277]{M}. Bloch's theorem allows a different inverse
+element and does not require access along straight segments from zero.
+
+\begin{theorem}\label{main}
+Let $E$ be a countable dense set of directions in $\T=\mathbb R/(2\pi\mathbb Z)$,
+and let $\eta:[1,\infty)\to(0,1]$ be nonincreasing.
+There is a normalised entire function $F$ such that, for some
+$r_\theta\ge1$ with only finitely many below any given bound,
+\[
+ \St_{\C}(F)=\C\setminus
+ \bigcup_{\theta\in E}\{re^{i\theta}:r\ge r_\theta\}.
+\]
+This star has inradius exactly one, and for every $|w|\ge1$,
+\[
+             \dist(w,\C\setminus\St_{\C}(F))\le\eta(|w|).
+\]
+Every slit begins at the image of a simple critical point.
+\end{theorem}
+
+\begin{corollary}\label{fermant}
+The infimum of $b(\St_\D(f))$ over normalised holomorphic maps is zero,
+even when restricted to polynomials. In fact, for the infimum $B_d$ over
+normalised polynomials of degree at most $d$ we have
+\[
+          B_d=O\left(\frac{(\log\log\log d)^2}{\log\log d}\right)
+          \qquad(d\to\infty).
+\]
+\end{corollary}
+\noindent Indeed $f_R(z)=F(Rz)/R$ gives
+$\St_\D(f_R)\subset R^{-1}\St_\C(F)$ for $R>0$. Even if continuation
+in the whole plane is allowed, the inradius for $f_R$ is exactly $1/R$.
+We give a direct finite construction for polynomials in Section 6.
+
+\newpage
+\sect{1. A plane with additional sheets}
+Start with a plane $P$ and a locally finite family of radial slits
+\[
+         \ell_\theta=\{re^{i\theta}:r\ge r_\theta\},
+         \qquad \theta\in E,\quad r_\theta\ge1,
+\]
+one per direction. Cut $P$ along all of them. For each slit attach a fresh copy of the plane cut along
+that slit alone. Glue opposite banks crosswise by the identity in the
+projection coordinate $w$. Include the common tip, with coordinate
+$\zeta$ given by $w=r_\theta e^{i\theta}+\zeta^2$. Write $\pi:X\to\C$
+for the projection, and $o$ for the origin on $P$. The other copies
+will be called auxiliary sheets.
+
+\subh{Topology}
+The component of $\pi^{-1}(\{|w|\le R\})$ containing $o$, for $R>1$
+different from every tip radius, is a compact disc. Indeed, if $k$ slits
+start below $R$, this is a connected branched covering of a closed disc
+of degree $k+1$ with $k$ simple branch points and unbranched boundary.
+Its Euler characteristic is $(k+1)-k=1$ by lifting a triangulation with
+the branch values as vertices. A compact connected orientable surface
+with boundary and Euler characteristic one is a disc. These components
+exhaust $X$, since each auxiliary sheet joins $P$ at finite radius.
+Thus $X$ is simply connected and noncompact.
+
+A segment from zero in the base lifts on $P$ until it meets a tip.
+No other slit can intervene, since the directions are distinct. At the
+tip the projection is critical and uniqueness of the lift up to this point
+precludes switching to a regular preimage. Thus the radial inverse star
+at $o$ omits exactly the stated slits.
+
+\subh{An energy criterion}
+Write $\E(u)=\int_X|\nabla u|^2\,dA$ in conformal coordinates. This
+integral is conformally invariant. It suffices to find compactly supported
+locally Lipschitz functions $u$ equal to one on the primary disc
+$|w|\le1/2$ and of arbitrarily small energy. In fact, by uniformisation,
+the only other possibility is the unit disc. In a uniformising coordinate
+taking $o$ to zero, the given primary disc contains a disc of some radius
+$\rho>0$. Cauchy--Schwarz along radii gives
+\[
+  \E(u)\ge\int_0^{2\pi}\int_\rho^1 |u_r|^2 r\,dr\,d\theta
+          \ge \frac{2\pi}{\log(1/\rho)} .
+\]
+
+\subh{Coordinates on the sheets}
+Use $t=\log|w|$. The energy element off the tips and origins is
+$(u_t^2+u_\theta^2)\,dt\,d\theta$. At fixed $t$ the circle on $P$ gains
+an interval of length $2\pi$ at each slit already begun, namely a turn
+around its auxiliary sheet. In an annulus with no new tips, these
+intervals and the original angular gaps form one flat cylinder in the
+logarithmic coordinate. A sheet before its slit begins is a separate
+component at that level.
+
+A radial cutoff repeated on every sheet would cost energy for each
+sheet. We instead keep the older sheets at value one while the value
+on most of $P$ falls to zero. Chains of new sheets near the old cuts
+absorb the difference in small steps. The last part of the cutoff
+then takes place on a single cylinder.
+\newpage
+\sect{2. Choosing the slits}
+The construction proceeds in stages $n=2,3,\ldots$. The first starts
+at logarithmic radius $T=0$. Each subsequent stage starts at the end
+$H$ of the preceding one. We specify the geometry of one stage and
+then construct one test function for it. Different stages use different
+test functions on the same surface.
+
+\subh{Starting directions}
+Put $S=T+n+1$ and $\epsilon(t)=e^{-t}\eta(e^t)$ for $t\ge0$.
+At $T$ add finitely many slits so that the directions present have
+maximum circular gap at most $\epsilon(S)$. Include the first unused
+direction in a fixed enumeration of $E$. Call these directions, together
+with all earlier ones, the \emph{initial directions} of this stage.
+Let $A$ be their number and $b>0$ their minimum gap.
+
+\subh{Scales}
+Choose an integer $m$ so large that, with $L=\log(m+1)$,
+\[
+                  L\ge A n^2,\qquad H=S+10m .
+\]
+Take $0<\delta<\min\{m^{-2},b/(4m),\epsilon(H)\}$. Define
+\[
+ v_j=1-\frac{\log(j+1)}{L}\quad(0\le j\le m),\qquad
+ a_j=v_{j-1}-v_j,\quad h_j=na_j,\quad t_j=T+n(1-v_{j-1}).
+\]
+Thus $v_0=1$, $v_m=0$ and the intervals $[t_j,t_j+h_j]$ partition
+$[T,T+n]$.
+
+\subh{Two chains per gap}
+At each $t_j$, insert two new slits in the remaining middle of each
+initial gap, one near each end. Each cuts off an angular interval of
+length strictly between $0$ and $\delta$ at its end. Leave this little
+interval untouched for the rest of this stage. The two resulting chains
+advance from opposite ends by less than $m\delta$ each. Even after
+the last insertion the remaining middle has length greater than $b/2$.
+All choices use unused directions of $E$, possible by density. The
+first insertion at $t_1=T$ can be made at the same radius as the
+initial slits.
+\begin{center}
+\includegraphics[width=.96\linewidth]{chains.pdf}
+\end{center}
+
+\noindent At $S$ add finitely many slits only in the remaining middles,
+subdividing each into gaps of length at most $\epsilon(H)$. Make no
+further insertions before $H$. Thus at every $t\in[T,H]$ the largest
+gap between slit directions already present is at most $\epsilon(t)$.
+This order of choices is important. $A$ is fixed before $m$ is chosen,
+and the potentially much larger subdivision at $S$ takes place where
+the test function will already be zero.
+
+\newpage
+\sect{3. The cost of adding a sheet}
+Fix one stage. We define $u$ on the whole surface, first below level $S$.
+It equals one on $P$ below $T$ and on all initial auxiliary sheets up
+to $S$. On the middle remaining in each initial gap prescribe
+\[
+          u=1-(t-T)/n\quad(T\le t\le T+n),\qquad
+          u=0\quad(T+n\le t\le S).
+\]
+Each little interval cut off at $t_j$ retains the value $v_{j-1}$
+from that instant up to $S$. These rules agree at each insertion time.
+The energy on $P$ below $S$ is at most $2\pi/n$, since the moving part
+has angular length at most $2\pi$ and slope $-1/n$.
+
+\subh{Matching the banks}
+Each auxiliary sheet attached at $t_j$ along one of the two chains has
+one bank facing the little interval and the other facing the remaining
+middle. The first bank stays at $v_{j-1}$. The second falls to $v_j$
+over time $h_j$ and then stays there, since the next insertion isolates
+it from the middle. At the last step the middle itself stays at zero.
+
+Use coordinates $\tau=t-t_j$, $0\le y\le2\pi$ across the sheet, with
+$y=0$ at the second bank. Below its tip the entire sheet has value
+$v_{j-1}$. For $0<\tau\le S-t_j$ put
+\begin{equation}\label{ramp}
+ u=v_{j-1}-a_j\Psi_{h_j}(\tau,y),\qquad
+ \Psi_h(\tau,y)=\min\{1,\tau/h\}
+          \left(1-\frac{y}{2\pi\min\{\tau,1\}}\right)_+ .
+\end{equation}
+Here $x_+=\max\{x,0\}$. This matches both banks. At level $S$ the
+profile across the sheet is linear, since $S-t_j\ge1$ and $0<h_j<1$.
+
+\subh{Energy of the ramp}
+For $0<h<1$ and $D\ge1$, direct integration gives
+\[
+ \int_0^D\!\!\int_0^{2\pi}|\nabla\Psi_h|^2\,dy\,d\tau
+ =\pi+\frac1{4\pi}+
+   \left(\frac{2\pi}{3}+\frac1{2\pi}\right)\log\frac1h
+     +\frac{D-1}{2\pi}.
+\]
+Indeed for $\tau<h$ the ramp is $(\tau-y/(2\pi))_+/h$.
+For $h<\tau<1$ integrate the squared derivatives over
+$0<y<2\pi\tau$. For $\tau>1$ only the angular derivative remains.
+
+Since $1/((j+1)L)\le a_j\le1/(jL)$, we have
+$\log(1/h_j)\le2L$ and $\sum_j a_j^2\le2/L^2$.
+As $D=S-t_j\le n+1$ and $L\ge n^2\ge4$, the displayed integral
+is at most $12L$. With $2A$ new sheets per step their total cost is
+\begin{equation}\label{early}
+ \E_{\rm new}\le 2A\cdot12L\sum_{j=1}^m a_j^2
+                 \le48A/L\le48/n^2 .
+\end{equation}
+Sheets first attached at $S$ or later carry the constant zero for this
+test function. It remains to bring the other sheets to zero.
+\newpage
+\sect{4. Extending the boundary values to zero}
+Consider the cylinder $S<t<H$ in the component joined to $P$. At its
+lower boundary, each initial auxiliary sheet contributes an interval
+of length $2\pi$ at height one. On each side of that interval comes a
+chain, read outwards. The $j$th part of a chain consists of
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item a little primary interval of length $\delta_j\in(0,\delta)$ at
+value $v_{j-1}$, followed by
+\item an interval of length $2\pi$ on which the value goes linearly
+from $v_{j-1}$ to $v_j$.
+\end{itemize}
+The middle between opposing chains now has value zero, including all
+the auxiliary intervals inserted at $S$. The lengths $\delta_j$ can
+differ from chain to chain.
+\begin{center}
+\includegraphics[width=.96\linewidth]{profile.pdf}
+\end{center}
+
+\subh{The two side profiles}
+Let $g_-,g_+$ be the profiles of the two chains adjoining a fixed initial
+interval. Their argument $s$ is distance outwards along the level circle.
+Extend them by zero beyond their lengths. Both satisfy
+\begin{equation}\label{profile}
+ g_\pm(0)=1,\qquad g_\pm(s)=0\ \ (s\ge8m),\qquad
+ |g_\pm'(s)|\le\frac{2}{L(1+s)}\quad\text{a.e.}
+\end{equation}
+Indeed the $j$th part ends before $8j$ and its slope is bounded by
+$a_j/(2\pi)$. These estimates are independent of the little intervals'
+lengths.
+
+\subh{Extension}
+Write $v=t-S$. In either chain put $u=g_\pm(\sqrt{s^2+v^2})$.
+Across the initial interval, with coordinate $0\le x\le2\pi$ from the
+minus side to the plus side, use
+\[
+        u(x,v)=(1-x/(2\pi))g_-(v)+(x/(2\pi))g_+(v).
+\]
+Keep the intervening middles at zero. These prescriptions agree along
+the edges, have the required trace at $S$, and vanish for $v\ge8m$.
+A chain costs at most
+\[
+             \frac{\pi}{2}\int_0^{8m}|g_\pm'(s)|^2s\,ds
+ \le\frac{2\pi\log(1+8m)}{L^2}\le\frac{4\pi}{L}.
+\]
+For the central interval we need to control the difference of its two
+profiles. Since $\delta<m^{-2}$, the accumulated shift
+of any breakpoint from its location with all little intervals deleted
+is at most $m\delta<1/m$.
+
+\newpage
+\sect{5. Uniformisation and the disc problem}
+To see the comparison precisely, delete the flat pieces of a chain
+by replacing $s$ by the length of the nonflat pieces up to $s$. Past
+the end continue this new parameter at speed one. The resulting common
+profile is linear between the knots $(2\pi j,v_j)$, $0\le j\le m$,
+and vanishes thereafter. Its Lipschitz constant is at most $1/(2\pi L)$.
+The two new parameters at $s$ differ by at most $m\delta$. Hence
+\[
+ \sup_s|g_-(s)-g_+(s)|\le\frac{1}{2\pi m L}.
+\]
+By \eqref{profile}, $|u_v|\le2/(L(1+v))$ on the central interval.
+Also $|u_x|\le1/(4\pi^2mL)$ there, and both derivatives vanish for
+$v>8m$. Integrating their squares and adding both chains gives
+\[
+ \E_{t>S}\le A\left(\frac{8\pi}{L^2}+\frac{1}{\pi^3mL^2}
+                     +\frac{8\pi}{L}\right)\le\frac{42A}{L}.
+\]
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Extend $u$ by zero after $H$. The support lies in the compact disc
+of Section 1 for any noncritical radius above $e^H$, since every sheet
+on which $u$ can be nonzero has already joined $P$ by $S$. The trace
+matches at every seam. Near each tip the formulas on the incident sectors have
+bounded derivatives for this fixed stage in the logarithmic coordinates.
+In a square-root chart they are locally Lipschitz up to the tip and agree
+there. They therefore give an admissible function for Section 1.
+By \eqref{early} and the estimate above,
+\[
+                \E(u)\le 2\pi/n+90A/L\le 2\pi/n+90/n^2.
+\]
+The successive tests on $X$ prove that $X$ is conformally the plane.
+For a uniformisation $\varphi:\C\to X$ taking $0$ to $o$, write
+$G=\pi\circ\varphi$. Then $F(z)=G(z/G'(0))$ has the required normalisation
+and the same radial inverse star.
+
+All choices used directions of $E$, and every direction in $E$ is
+eventually used. The stages have finite size and start at levels
+tending to infinity. On $|w|=e^t\ge1$, the distance to an omitted ray
+is at most $e^t\epsilon(t)=\eta(e^t)$ by the angular gap estimate.
+For $0<|w|<1$ there is a tip on the unit circle within angular distance
+$1/2$ of $w$, hence at Euclidean distance at most one by the cosine rule.
+The open unit disc belongs to the star, so its inradius is one.
+\end{proof}
+
+\subh{Why the radial condition matters}
+Except in the countable set $E$, the distinguished inverse can be
+continued arbitrarily far along every ray. Nevertheless every sufficiently
+distant point can be forced arbitrarily close to a slit. This is consistent
+with Gross's theorem on the measure of exceptional directions. Earlier
+inverse questions include Kuramochi's construction on planar domains with
+null boundary \cite{K} and Nadi's example with a positive-capacity set of
+exceptional directions \cite{N}.
+
+\newpage
+\sect{6. A finite construction for polynomials}
+\begin{proof}[Proof of Corollary \ref{fermant}]
+Use just one stage with $T=0$, $\eta=1$ and any $n\ge2$. After $S$
+add no more slits. If $k$ slits were used, the projection now has
+degree $k+1$. Outside $|w|\le e^H$ the joined cylinder is a connected
+covering of the exterior of degree $k+1$. In its unwrapped angular
+coordinate $\alpha$ modulo $2\pi(k+1)$, the coordinate
+$\exp(-(t+i\alpha)/(k+1))$ fills in the end by one point. Indeed, on choosing
+the angular origin appropriately, the projection is the inverse
+$(k+1)$st power of this coordinate. By Section 1 the resulting compact
+surface is topologically a sphere, hence conformally a sphere by
+uniformisation. In a conformal coordinate sending the added point
+to infinity and $o$ to zero, we obtain a polynomial $Q$ of degree $k+1$.
+Scale the coordinate so $Q'(0)=1$.
+
+\subh{Two uses of the quarter theorem}
+Let $\Omega$ be the component of $|Q|<e^H$ containing zero. Take a
+conformal map $\phi:\D\to\Omega$ fixing zero with $\phi'(0)=r>0$.
+The inverse branch $g$ of $Q$ on $|w|<1/2$ taking zero to zero has
+image in the primary disc. Since $(\phi^{-1}\circ g)'(0)=1/r$,
+Koebe's quarter theorem puts $B(0,1/(8r))$ in
+$(\phi^{-1}\circ g)(B(0,1/2))$. The test function pulled back by $\phi$ has compact
+support in $\D$ and is one there on $B(0,1/(8r))$. Section 1 gives
+\[
+ \frac{2\pi}{\log(8r)}\le \E(u)\le\frac{2\pi}{n}+\frac{90}{n^2},
+ \qquad r\ge\frac18\exp\left(\frac{n}{1+45/(\pi n)}\right).
+\]
+Applying the quarter theorem to $\phi$ gives $B(0,r/4)\subset\Omega$.
+Set $\lambda=r/4$ and $P(z)=Q(\lambda z)/\lambda$. Every regular radial
+lift for $P$ in $\D$ rescales to one for $Q$ in $\Omega$. Thus
+$\lambda\St_\D(P)\subset\St_\Omega(Q)$, where the right side denotes
+the radial star for lifts confined to $\Omega$. This star is contained
+in $|w|<e^H$ and omits the slits. The mesh estimate up to $H$ and
+the unit-circle argument in Section 5 give
+\[
+ b(\St_\D(P))\le 4/r\le32\exp\left(-\frac{n}{1+45/(\pi n)}\right)
+                   =O(e^{-n}).
+\]
+
+In the last estimate we used $n/(1+c/n)\ge n-c$ for $c\ge0$.
+The construction only needs control up to radius $e^H$. On the whole
+plane a polynomial has only finitely many critical values and its
+star contains unbounded sectors.
+
+\subh{Counting slits}
+Here we can use arbitrary directions. Take $A=\lceil2\pi e^{n+1}\rceil$
+equally spaced initial directions, $m=\lceil\exp(A n^2)\rceil$, and
+$H=n+1+10m$. At $S$, subdividing a middle of width $b'$ into
+$\lceil b'e^H\rceil$ equal pieces uses at most $b'e^H$ further slits.
+Thus $k+1\le 1+A+2Am+2\pi e^H\le d_n:=\lceil 100e^H\rceil$.
+Since $\log d_n=10m+O(n)$ and $\log m\sim A n^2$, we have
+$\log\log d_n\sim A n^2$. For $d_n\le d<d_{n+1}$ this gives
+$\log\log d=O(e^n n^2)$ and $n=O(\log\log\log d)$.
+Using $B_d\le B_{d_n}=O(e^{-n})$ proves the claim.
+\end{proof}
+
+\newpage
+\sect{7. Stability under polynomial approximation}
+There is a second route to the qualitative polynomial conclusion. It
+uses the entire function of Theorem \ref{main} and avoids counting
+critical points. In this section the source is always the unit disc.
+
+\begin{lemma}\label{usc}
+Suppose normalised holomorphic maps $f_j$ on $\D$ converge locally
+uniformly to $f$, and $\sup_j\sup_\D|f_j|<\infty$. Then
+\[
+       \limsup_{j\to\infty} b(\St_\D(f_j))\le b(\St_\D(f)).
+\]
+\end{lemma}
+\begin{proof}
+If the limsup is zero we are done. Otherwise fix $a>0$ below it. Along a subsequence there are discs
+$B(c_j,a)\subset\St_\D(f_j)$. Their centres are bounded, so pass to
+$c_j\to c$. For $0<b<a$ the disc $B(c,b)$ is then in all these stars
+for $j$ sufficiently large.
+
+There is also a disc $B(0,\sigma)$ in all the stars for large $j$.
+Indeed choose a small circle about zero on and inside which $f$ is
+univalent and its derivative is nonzero. By uniform convergence on the
+circle and Rouch\'e's theorem, $f_j-w$ has exactly one zero inside it,
+counting multiplicities, for $|w|<\sigma$ and large $j$. This defines
+the required inverse branch taking zero to zero.
+
+By star-likeness, all the corresponding inverse branches $g_j$ are
+defined on the fixed open connected set
+\[
+             V=B(0,\sigma)\ \cup\ \bigcup_{0<s\le1}sB(c,b).
+\]
+Montel's theorem gives a locally uniform subsequential limit $g$.
+Since $g(0)=0$ and $|g|\le1$, its image lies in $\D$ by the maximum
+principle. Passing to the limit gives $f\circ g=\mathrm{id}_V$. Thus $g$
+is regular on $V$ and $B(c,b)\subset\St_\D(f)$. Let $b$ increase to
+$a$ and then let $a$ increase to the limsup.
+\end{proof}
+
+\subh{Application}
+For fixed $R$, the Taylor polynomials of $f_R$ of degree at least one preserve the normalisation and converge uniformly on the closed unit
+disc. By Lemma \ref{usc}, sufficiently late polynomials have principal
+star inradius at most $2/R$. Letting $R\to\infty$ again gives $\inf_d B_d=0$.
+
+\subh{Status}
+The argument is a research draft.
+
+\begingroup\footnotesize
+\begin{thebibliography}{9}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\bibitem{U} S. M. Ulam, \href{https://www.osti.gov/servlets/purl/7218289\#page=60}{The Scottish Book}, Los Alamos report LA-6832 (1977), p.~54.
+\bibitem{M} R. D. Mauldin (ed.), \href{https://doi.org/10.1007/978-3-319-22897-6}{The Scottish Book}, 2nd ed., Birkh\"auser, 2015, Problem 189 and commentary by L. V. Ahlfors.
+\bibitem{K} Z. Kuramochi, \href{https://hdl.handle.net/2115/56040}{An inverse theorem of Gross's star theorem}, J. Fac. Sci. Hokkaido Univ. Ser. I Math. \textbf{17} (1963), 84--95.
+\bibitem{N} S. Nadi, \href{https://arxiv.org/abs/2609.29797}{Exceptional sets of positive capacity in Gross's star theorem}, arXiv:2609.29797 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

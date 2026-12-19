@@ -1,0 +1,1 @@
+ferm(a|á)nt([^[:alnum:]]|$)|principal[ -]star([^[:alnum:]]|$)|mittag.leffler[ -]star|gross.{0,6}star theorem|scottish[ _-]*(book|cafe)[^[:alnum:]]*(problem[ _-]*)?(no[.]?[ ]*)?#?189|189.{0,15}(Bloch|Ahlfors)|Bloch.{0,20}189
